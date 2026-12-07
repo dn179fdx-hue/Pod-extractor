@@ -1,0 +1,15 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9,<0.1
+pydantic>=2.8,<3.0
+pydantic-settings>=2.4,<3.0
+
+# Background removal (ONNX Runtime only, no PyTorch).
+# The [cpu] extra installs onnxruntime. For an NVIDIA GPU, replace this line with:
+#   rembg==2.0.89
+#   onnxruntime-gpu>=1.20,<2
+# and keep CUDA/cuDNN matching the installed onnxruntime-gpu version.
+rembg[cpu]==2.0.89
+
+# Post-processing Mode A: defringe / alpha erosion / edge refinement.
+opencv-python-headless>=5.1,<6
